@@ -16,26 +16,30 @@
 <body>
 <div class="box">
     <div class="spinner"></div>
-    <h2>Generando CV...</h2>
-    <p>Por favor espera</p>
+    <h2 id="titulo">Generando CV...</h2>
+    <p id="subtitulo">Por favor espera</p>
 </div>
 <script>
 const params = new URLSearchParams(window.location.search);
 const empleadoId = params.get('empleado_id');
 
-fetch("https://default9873183240da45469203f683908000.51.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/13254c6ac9884c709da3fefa95272913/triggers/manual/paths/invoke?api-version=1", {
+const FLOW_URL = "https://default9873183240da45469203f683908000.51.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/13254c6ac9884c709da3fefa95272913/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=E60Bqr297dbpWk3oO4KNT9bWUhpGWRGcSctpMYw1piw";
+
+fetch(FLOW_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
+    mode: "no-cors",
     body: JSON.stringify({ empleado_id: empleadoId })
 })
 .then(() => {
-    document.querySelector('h2').textContent = '✅ CV Generado';
-    document.querySelector('p').textContent = 'Puedes cerrar esta pestaña';
     document.querySelector('.spinner').style.display = 'none';
+    document.getElementById('titulo').textContent = '✅ CV Generado';
+    document.getElementById('subtitulo').textContent = 'Puedes cerrar esta pestaña';
 })
 .catch(() => {
-    document.querySelector('h2').textContent = '❌ Error';
-    document.querySelector('p').textContent = 'Intenta de nuevo';
+    document.querySelector('.spinner').style.display = 'none';
+    document.getElementById('titulo').textContent = '❌ Error al conectar';
+    document.getElementById('subtitulo').textContent = 'Intenta de nuevo';
 });
 </script>
 </body>
