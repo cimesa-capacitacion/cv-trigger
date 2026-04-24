@@ -23,12 +23,11 @@
 const params = new URLSearchParams(window.location.search);
 const empleadoId = params.get('empleado_id');
 
-fetch("https://cv-proxy.reyes-luis.workers.dev/", {
+fetch("https://eolrlv4k8rsu60x.m.pipedream.net", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ empleado_id: empleadoId })
 })
-.then(res => res.json())
 .then(() => {
     document.querySelector('.spinner').style.display = 'none';
     document.getElementById('titulo').textContent = '✅ CV Generado';
