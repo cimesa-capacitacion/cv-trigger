@@ -23,14 +23,12 @@
 const params = new URLSearchParams(window.location.search);
 const empleadoId = params.get('empleado_id');
 
-const FLOW_URL = "https://default9873183240da45469203f683908000.51.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/13254c6ac9884c709da3fefa95272913/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=E60Bqr297dbpWk3oO4KNT9bWUhpGWRGcSctpMYw1piw";
-
-fetch(FLOW_URL, {
+fetch("https://cv-proxy.reyes-luis.workers.dev/", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    mode: "no-cors",
     body: JSON.stringify({ empleado_id: empleadoId })
 })
+.then(res => res.json())
 .then(() => {
     document.querySelector('.spinner').style.display = 'none';
     document.getElementById('titulo').textContent = '✅ CV Generado';
